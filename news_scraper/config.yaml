@@ -1,0 +1,18 @@
+settings:
+  # Request timeout per source (seconds)
+  timeout: 15
+  # User-Agent header for all requests
+  user_agent: "Mozilla/5.0 (compatible; NepaliNewsScraper/1.0; +https://github.com/example/news_scraper)"
+  # Output path (relative to project root)
+  output_file: "data/latest_news.json"
+  # Log file path (relative to project root)
+  log_file: "logs/scraper.log"
+  # Delay between source requests (seconds) — be polite
+  delay_between_sources: 2
+
+sources:
+  - name: Setopati
+    module: scrapers.setopati
+    class: SetopatiScraper
+    url: "https://www.setopati.com"
+    enabled: true
