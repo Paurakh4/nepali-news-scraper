@@ -190,3 +190,13 @@ news_scraper/
 
 - Python 3.10+
 - 1 vCPU, 512 MB RAM, <100 MB storage
+
+## Disclaimer
+
+This project is for **educational and informational purposes only**. It scrapes publicly available news headlines from Nepali news websites for personal, non-commercial use.
+
+- **Respect `robots.txt`** — Always check a website's `robots.txt` before scraping. If a site disallows scraping, do not scrape it.
+- **Be polite** — The scraper includes configurable delays and retry backoff to avoid overloading target servers. Do not remove these safeguards.
+- **No redistribution** — Scraped content belongs to the respective publishers. Do not republish or redistribute articles without permission from the original sources.
+- **Use responsibly** — The authors are not responsible for any misuse of this tool. Ensure compliance with the terms of service of each news website.
+- **Rate limiting** — If you run this frequently, consider reaching out to the publishers for API access instead.
