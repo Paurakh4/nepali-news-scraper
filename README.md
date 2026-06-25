@@ -1,5 +1,11 @@
 # Nepali News Scraper
 
+![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)
+![License](https://img.shields.io/badge/License-MIT-green.svg)
+![Status](https://img.shields.io/badge/Status-Active-brightgreen.svg)
+
+> **⚠️ Disclaimer:** This is an unofficial, community-driven project. It is **not affiliated with, endorsed by, or sponsored by** any of the scraped news publishers. See the [full disclaimer](#disclaimer) below.
+
 Lightweight news scraping service that collects headlines from major Nepali news websites and outputs a standardized JSON file. Supports concurrent scraping, retry logic, cross-source deduplication, historical archiving, RSS feeds, and a built-in web UI.
 
 ## Sources
@@ -193,10 +199,20 @@ news_scraper/
 
 ## Disclaimer
 
-This project is for **educational and informational purposes only**. It scrapes publicly available news headlines from Nepali news websites for personal, non-commercial use.
+> **This project is for educational and informational purposes only.**
 
+This is an **unofficial, open-source, community-driven project**. It is not affiliated with, endorsed by, sponsored by, or officially connected to any of the news publishers whose websites are scraped. All trademarks, logos, and content belong to their respective owners.
+
+- **No affiliation** — The scrapers in this project collect publicly available headlines from Nepali news websites. The project and its contributors have no relationship with the respective publishers.
 - **Respect `robots.txt`** — Always check a website's `robots.txt` before scraping. If a site disallows scraping, do not scrape it.
 - **Be polite** — The scraper includes configurable delays and retry backoff to avoid overloading target servers. Do not remove these safeguards.
 - **No redistribution** — Scraped content belongs to the respective publishers. Do not republish or redistribute articles without permission from the original sources.
-- **Use responsibly** — The authors are not responsible for any misuse of this tool. Ensure compliance with the terms of service of each news website.
+- **Use responsibly** — The authors and contributors are not responsible for any misuse of this tool. Users are solely responsible for ensuring compliance with the terms of service of each news website and applicable laws.
 - **Rate limiting** — If you run this frequently, consider reaching out to the publishers for API access instead.
+- **No warranty** — This software is provided "as is" without warranty of any kind, express or implied. See the [MIT License](LICENSE) for details.
+
+## License
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+
+> Note: The MIT License applies to the **source code** of this project only. It does **not** grant any rights to the scraped content, which remains the property of the respective publishers.
