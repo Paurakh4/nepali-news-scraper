@@ -7,12 +7,45 @@ settings:
   output_file: "data/latest_news.json"
   # Log file path (relative to project root)
   log_file: "logs/scraper.log"
-  # Delay between source requests (seconds) — be polite
+  # Delay between source requests (seconds) — used in sequential mode
   delay_between_sources: 2
+  # Max concurrent source scrapers (0 = sequential)
+  max_workers: 3
+  # Default retry settings
+  max_retries: 3
+  retry_delay: 1.0
+  # History archive
+  history_enabled: true
+  history_dir: "data/history"
+  history_retention_days: 30
 
 sources:
   - name: Setopati
     module: scrapers.setopati
     class: SetopatiScraper
     url: "https://www.setopati.com"
+    enabled: true
+
+  - name: OnlineKhabar
+    module: scrapers.onlinekhabar
+    class: OnlineKhabarScraper
+    url: "https://www.onlinekhabar.com"
+    enabled: true
+
+  - name: Kantipur
+    module: scrapers.kantipur
+    class: KantipurScraper
+    url: "https://www.ekantipur.com"
+    enabled: true
+
+  - name: Ratopati
+    module: scrapers.ratopati
+    class: RatopatiScraper
+    url: "https://www.ratopati.com"
+    enabled: true
+
+  - name: Annapurna Post
+    module: scrapers.annapurna
+    class: AnnapurnaScraper
+    url: "https://www.annapurnapost.com"
     enabled: true

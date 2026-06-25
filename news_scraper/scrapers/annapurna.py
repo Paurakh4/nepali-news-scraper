@@ -101,8 +101,7 @@ class AnnapurnaScraper(BaseScraper):
         if not title:
             return None
 
-        # Build absolute URL
-        url = href if href.startswith("http") else f"https://www.annapurnapost.com{href}"
+        url = self._resolve_url(href)
 
         return {
             "title": title,

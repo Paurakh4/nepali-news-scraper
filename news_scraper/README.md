@@ -1,6 +1,6 @@
 # Nepali News Scraper
 
-Lightweight news scraping service that collects headlines from major Nepali news websites and outputs a standardized JSON file.
+Lightweight news scraping service that collects headlines from major Nepali news websites and outputs a standardized JSON file. Supports concurrent scraping, retry logic, cross-source deduplication, historical archiving, RSS feeds, and a built-in web UI.
 
 ## Sources
 
@@ -12,7 +12,7 @@ Lightweight news scraping service that collects headlines from major Nepali news
 | Kantipur | ekantipur.com | ~169 | ✅ |
 | Annapurna Post | annapurnapost.com | ~1 | ⚠️ Cloudflare protection |
 
-> **Note:** Annapurna Post uses Cloudflare anti-bot protection, which blocks standard `requests`-based scraping. For better coverage, consider using `cloudscraper` or Playwright. See [Troubleshooting](#troubleshooting).
+> **Note:** Annapurna Post uses Cloudflare anti-bot protection, which blocks standard `requests`-based scraping. The scraper uses `cloudscraper` to bypass this. See [Troubleshooting](#troubleshooting).
 
 ## Setup
 
@@ -26,16 +26,32 @@ pip install -r requirements.txt
 ## Usage
 
 ```bash
-python scraper.py
+python scraper.py                              # normal run
+python scraper.py --source Setopati             # only specific source(s)
+python scraper.py --verbose                     # debug logging
+python scraper.py --no-history                  # skip history archive
+python scraper.py --dry-run                     # scrape but don't write
+python scraper.py --output custom.json          # custom output path
+python scraper.py --config custom_config.yaml   # custom config
 ```
 
-Output written to `data/latest_news.json`.
+Output written to `data/latest_news.json`. Historical archives saved to `data/history/`.
 
-### Custom config
+### Running Tests
 
 ```bash
-python scraper.py --config my_config.yaml
+python -m pytest tests/ -v
 ```
+
+## Features
+
+- **Concurrent scraping** — Multiple sources scraped in parallel (configurable `max_workers`)
+- **Retry with backoff** — Failed requests retried with exponential backoff
+- **Cross-source deduplication** — Duplicate articles removed by URL and title
+- **Historical archive** — Each run archived to `data/history/` with automatic pruning
+- **RSS feed support** — Use `RSSScraper` for sources that provide RSS/Atom feeds
+- **Summary extraction** — Setopati fetches article pages for detailed summaries
+- **Web UI** — Built-in `index.html` with search, source filters, and dark mode
 
 ## Output Format
 
@@ -43,9 +59,13 @@ python scraper.py --config my_config.yaml
 {
   "scraped_at": "2026-06-14T08:05:00+05:45",
   "total_articles": 120,
+  "sources": [
+    {"name": "Setopati", "count": 10, "status": "ok"}
+  ],
   "articles": [
     {
       "title": "Government announces new policy",
+      "summary": "The government has announced...",
       "url": "https://example.com/news/123",
       "source": "OnlineKhabar",
       "published_at": "2026-06-14T08:00:00+05:45",
@@ -57,7 +77,19 @@ python scraper.py --config my_config.yaml
 
 ## Adding a New Source
 
-1. Create `scrapers/newsource.py` with a class extending `BaseScraper`.
+### HTML scraping
+
+1. Create `scrapers/newsource.py` with a class extending `GenericScraper`:
+
+```python
+from .base import GenericScraper
+
+class NewSourceScraper(GenericScraper):
+    ARTICLE_SELECTOR = "article.news-item"
+    TITLE_SELECTOR = "h2, h3"
+    DATE_SELECTOR = ".date, time"
+```
+
 2. Add an entry to `config.yaml`:
 
 ```yaml
@@ -65,6 +97,18 @@ python scraper.py --config my_config.yaml
   module: scrapers.newsource
   class: NewSourceScraper
   url: "https://www.newsource.com"
+  enabled: true
+```
+
+### RSS feed
+
+If the source provides an RSS feed, use `RSSScraper` instead:
+
+```yaml
+- name: NewSource
+  module: scrapers.rss
+  class: RSSScraper
+  url: "https://www.newsource.com/rss"
   enabled: true
 ```
 
@@ -92,14 +136,7 @@ If Annapurna Post returns 0 articles or a block page, install `cloudscraper`:
 pip install cloudscraper
 ```
 
-Then in `scrapers/annapurna.py`, replace `self.session.get(...)` usage by updating `fetch_html` in the base class or override it in `AnnapurnaScraper`.
-
-Alternatively, use Playwright for JS-rendered pages:
-
-```bash
-pip install playwright
-playwright install chromium
-```
+The scraper already uses `cloudscraper` automatically when available.
 
 ### Low article count for a source
 
@@ -126,16 +163,25 @@ news_scraper/
 ├── config.yaml             # Source configuration
 ├── requirements.txt        # Python dependencies
 ├── run.sh                  # Convenience wrapper
+├── index.html              # Web UI
 ├── scrapers/
 │   ├── __init__.py
-│   ├── base.py             # Abstract base class
-│   ├── onlinekhabar.py
-│   ├── setopati.py
-│   ├── ratopati.py
-│   ├── kantipur.py
-│   └── annapurna.py
+│   ├── base.py             # BaseScraper + GenericScraper
+│   ├── rss.py              # RSS/Atom feed scraper
+│   ├── onlinekhabar.py     # Selector-only (GenericScraper)
+│   ├── setopati.py         # Custom: article-level enrichment
+│   ├── kantipur.py         # Selector-only (GenericScraper)
+│   ├── ratopati.py         # Selector-only (GenericScraper)
+│   └── annapurna.py        # Custom: cloudscraper bypass
+├── tests/
+│   ├── test_base.py        # Timezone, normalize, dedup, GenericScraper
+│   ├── test_dedup.py       # Cross-source deduplication
+│   ├── test_config.py      # Config loading and validation
+│   ├── test_scrapers.py    # Scraper class tests
+│   └── fixtures/           # Sample HTML for offline tests
 ├── data/
-│   └── latest_news.json    # Output
+│   ├── latest_news.json    # Current output
+│   └── history/            # Timestamped archives
 └── logs/
     └── scraper.log         # Execution log
 ```

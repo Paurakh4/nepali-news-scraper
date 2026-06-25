@@ -113,11 +113,7 @@ class SetopatiScraper(BaseScraper):
                 if not title or not href:
                     continue
 
-                url = (
-                    href
-                    if href.startswith("http")
-                    else f"https://www.setopati.com{href}"
-                )
+                url = self._resolve_url(href)
 
                 # Deduplicate by URL
                 if url in seen_urls:
@@ -178,12 +174,11 @@ class SetopatiScraper(BaseScraper):
     def _fetch_article_page(self, url: str) -> dict | None:
         """Fetch an individual article page and extract title, summary, and date."""
         try:
-            soup = self.fetch_html(endpoint=url.replace("https://www.setopati.com", ""))
+            soup = self.fetch_html(endpoint=url.replace(self.url, ""))
         except Exception:
             # Try absolute URL directly
             try:
-                full_url = url
-                resp = self.session.get(full_url, timeout=self.timeout)
+                resp = self.session.get(url, timeout=self.timeout)
                 resp.raise_for_status()
                 resp.encoding = resp.apparent_encoding or "utf-8"
                 from bs4 import BeautifulSoup

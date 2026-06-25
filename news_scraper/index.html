@@ -1,692 +1,769 @@
 <!DOCTYPE html>
 <html lang="ne">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nepali News</title>
-<style>
-/* ============================================================
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nepali News</title>
+  <style>
+    /* ============================================================
    Design System — Nepali News
    Warm-neutral editorial palette, orange accent, flat matte
    ============================================================ */
-:root {
-  /* Accent */
-  --accent: #E85D04;
+    :root {
+      /* Accent */
+      --accent: #E85D04;
 
-  /* Backgrounds */
-  --bg-body: #FAF7F2;
-  --bg-surface: #F5F0E8;
-  --bg-pill-active: var(--accent);
-  --bg-pill: #EDE8E0;
+      /* Backgrounds */
+      --bg-body: #FAF7F2;
+      --bg-surface: #F5F0E8;
+      --bg-pill-active: var(--accent);
+      --bg-pill: #EDE8E0;
 
-  /* Text */
-  --text-primary: #4A4238;
-  --text-secondary: #8C8278;
-  --text-tertiary: #B5ADA5;
-  --text-on-accent: #FAF7F2;
+      /* Text */
+      --text-primary: #4A4238;
+      --text-secondary: #8C8278;
+      --text-tertiary: #B5ADA5;
+      --text-on-accent: #FAF7F2;
 
-  /* Typography */
-  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif;
-  --font-size-sm: 0.8rem;
-  --font-size-base: 0.925rem;
-  --font-size-lg: 1rem;
-  --font-size-xl: 1.15rem;
-  --line-height: 1.4;
-  --line-height-tight: 1.3;
+      /* Typography */
+      --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif;
+      --font-size-sm: 0.8rem;
+      --font-size-base: 0.925rem;
+      --font-size-lg: 1rem;
+      --font-size-xl: 1.15rem;
+      --line-height: 1.4;
+      --line-height-tight: 1.3;
 
-  /* Spacing */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 24px;
-  --space-8: 32px;
+      /* Spacing */
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
 
-  /* Container */
-  --max-width: 720px;
+      /* Container */
+      --max-width: 720px;
 
-  /* Motion */
-  --ease: 200ms ease;
-  --ease-fast: 150ms ease;
-}
+      /* Motion */
+      --ease: 200ms ease;
+      --ease-fast: 150ms ease;
+    }
 
-/* ---- Dark mode ---- */
-@media (prefers-color-scheme: dark) {
-  :root:not(.light) {
-    --bg-body: #141210;
-    --bg-surface: #1F1C18;
-    --bg-pill: #2A2622;
-    --bg-pill-active: #E85D04;
-    --text-primary: #E0DAD2;
-    --text-secondary: #9A9288;
-    --text-tertiary: #6A635B;
-    --text-on-accent: #FAF7F2;
-  }
-}
+    /* ---- Dark mode ---- */
+    @media (prefers-color-scheme: dark) {
+      :root:not(.light) {
+        --bg-body: #141210;
+        --bg-surface: #1F1C18;
+        --bg-pill: #2A2622;
+        --bg-pill-active: #E85D04;
+        --text-primary: #E0DAD2;
+        --text-secondary: #9A9288;
+        --text-tertiary: #6A635B;
+        --text-on-accent: #FAF7F2;
+      }
+    }
 
-:root.dark {
-  --bg-body: #141210;
-  --bg-surface: #1F1C18;
-  --bg-pill: #2A2622;
-  --bg-pill-active: #E85D04;
-  --text-primary: #E0DAD2;
-  --text-secondary: #9A9288;
-  --text-tertiary: #6A635B;
-  --text-on-accent: #FAF7F2;
-}
+    :root.dark {
+      --bg-body: #141210;
+      --bg-surface: #1F1C18;
+      --bg-pill: #2A2622;
+      --bg-pill-active: #E85D04;
+      --text-primary: #E0DAD2;
+      --text-secondary: #9A9288;
+      --text-tertiary: #6A635B;
+      --text-on-accent: #FAF7F2;
+    }
 
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-html {
-  font-size: 16px;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
 
-body {
-  font-family: var(--font);
-  font-size: var(--font-size-base);
-  line-height: var(--line-height);
-  color: var(--text-primary);
-  background: var(--bg-body);
-  min-height: 100vh;
-}
+    body {
+      font-family: var(--font);
+      font-size: var(--font-size-base);
+      line-height: var(--line-height);
+      color: var(--text-primary);
+      background: var(--bg-body);
+      min-height: 100vh;
+    }
 
-/* ---- Accent header strip ---- */
-.header-strip {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 4px;
-  background: var(--accent);
-  z-index: 100;
-}
+    /* ---- Accent header strip ---- */
+    .header-strip {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--accent);
+      z-index: 100;
+    }
 
-/* ---- Main container ---- */
-.container {
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 0 var(--space-4);
-}
+    /* ---- Main container ---- */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 var(--space-4);
+    }
 
-/* ---- Masthead ---- */
-.masthead {
-  padding-top: 60px;
-  padding-bottom: var(--space-4);
-  border-bottom: 1px solid var(--bg-surface);
-}
+    /* ---- Masthead ---- */
+    .masthead {
+      padding-top: 60px;
+      padding-bottom: var(--space-4);
+      border-bottom: 1px solid var(--bg-surface);
+    }
 
-.masthead-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
+    .masthead-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
 
-.masthead-title {
-  font-size: var(--font-size-xl);
-  font-weight: 500;
-  color: var(--text-primary);
-  letter-spacing: -0.01em;
-}
+    .masthead-title {
+      font-size: var(--font-size-xl);
+      font-weight: 500;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
 
-.masthead-meta {
-  font-size: var(--font-size-sm);
-  color: var(--text-tertiary);
-  white-space: nowrap;
-}
+    .masthead-meta {
+      font-size: var(--font-size-sm);
+      color: var(--text-tertiary);
+      white-space: nowrap;
+    }
 
-/* ---- Source filter pills ---- */
-.pills-wrap {
-  padding: var(--space-4) 0 var(--space-5);
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-}
+    /* ---- Source filter pills ---- */
+    .pills-wrap {
+      padding: var(--space-4) 0 var(--space-5);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
 
-.pills-wrap::-webkit-scrollbar {
-  display: none;
-}
+    .pills-wrap::-webkit-scrollbar {
+      display: none;
+    }
 
-.pills {
-  display: flex;
-  gap: var(--space-2);
-  flex-wrap: nowrap;
-}
+    .pills {
+      display: flex;
+      gap: var(--space-2);
+      flex-wrap: nowrap;
+    }
 
-.pill {
-  flex-shrink: 0;
-  padding: var(--space-1) var(--space-3);
-  font-size: var(--font-size-sm);
-  font-family: var(--font);
-  font-weight: 450;
-  color: var(--text-secondary);
-  background: var(--bg-pill);
-  border: none;
-  cursor: pointer;
-  transition: background var(--ease-fast), color var(--ease-fast);
-  line-height: 1.6;
-  letter-spacing: 0.01em;
-}
+    .pill {
+      flex-shrink: 0;
+      padding: var(--space-1) var(--space-3);
+      font-size: var(--font-size-sm);
+      font-family: var(--font);
+      font-weight: 450;
+      color: var(--text-secondary);
+      background: var(--bg-pill);
+      border: none;
+      cursor: pointer;
+      transition: background var(--ease-fast), color var(--ease-fast);
+      line-height: 1.6;
+      letter-spacing: 0.01em;
+    }
 
-.pill:hover {
-  color: var(--text-primary);
-  background: #E8E3DB;
-}
+    .pill:hover {
+      color: var(--text-primary);
+      background: #E8E3DB;
+    }
 
-.pill.active {
-  color: var(--text-on-accent);
-  background: var(--bg-pill-active);
-}
+    .pill.active {
+      color: var(--text-on-accent);
+      background: var(--bg-pill-active);
+    }
 
-/* ---- Article list ---- */
-.articles {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
+    /* ---- Article list ---- */
+    .articles {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
 
-.article-item {
-  border-bottom: 1px solid var(--bg-surface);
-  cursor: pointer;
-  transition: background var(--ease-fast);
-}
+    .article-item {
+      border-bottom: 1px solid var(--bg-surface);
+      cursor: pointer;
+      transition: background var(--ease-fast);
+    }
 
-.article-item:hover {
-  background: rgba(0,0,0,0.03);
-}
+    .article-item:hover {
+      background: rgba(0, 0, 0, 0.03);
+    }
 
-:root.dark .article-item:hover {
-  background: rgba(255,255,255,0.04);
-}
+    :root.dark .article-item:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
 
-.article-head {
-  padding: var(--space-3) 0;
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
-}
+    .article-head {
+      padding: var(--space-3) 0;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-3);
+    }
 
-.article-source {
-  flex-shrink: 0;
-  min-width: 72px;
-  font-size: var(--font-size-sm);
-  font-weight: 450;
-  color: var(--text-tertiary);
-  padding-top: 1px;
-  letter-spacing: 0.02em;
-}
+    .article-source {
+      flex-shrink: 0;
+      min-width: 72px;
+      font-size: var(--font-size-sm);
+      font-weight: 450;
+      color: var(--text-tertiary);
+      padding-top: 1px;
+      letter-spacing: 0.02em;
+    }
 
-.article-body {
-  flex: 1;
-  min-width: 0;
-}
+    .article-body {
+      flex: 1;
+      min-width: 0;
+    }
 
-.article-title {
-  font-size: var(--font-size-base);
-  font-weight: 500;
-  color: var(--text-primary);
-  line-height: var(--line-height-tight);
-  margin-bottom: var(--space-1);
-}
+    .article-title {
+      font-size: var(--font-size-base);
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: var(--line-height-tight);
+      margin-bottom: var(--space-1);
+    }
 
-.article-time {
-  font-size: var(--font-size-sm);
-  color: var(--text-tertiary);
-}
+    .article-time {
+      font-size: var(--font-size-sm);
+      color: var(--text-tertiary);
+    }
 
-/* ---- Expanded summary ---- */
-.article-summary-wrap {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height var(--ease);
-}
+    /* ---- Expanded summary ---- */
+    .article-summary-wrap {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height var(--ease);
+    }
 
-.article-item.expanded .article-summary-wrap {
-  max-height: 400px;
-}
+    .article-item.expanded .article-summary-wrap {
+      max-height: 400px;
+    }
 
-.article-summary {
-  padding: 0 0 var(--space-4);
-  font-size: var(--font-size-sm);
-  color: var(--text-secondary);
-  line-height: 1.55;
-  padding-left: calc(72px + var(--space-3));
-}
+    .article-summary {
+      padding: 0 0 var(--space-4);
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      line-height: 1.55;
+      padding-left: calc(72px + var(--space-3));
+    }
 
-.article-summary a {
-  color: var(--accent);
-  text-decoration: none;
-  font-weight: 450;
-}
+    .article-summary a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 450;
+    }
 
-.article-summary a:hover {
-  text-decoration: underline;
-}
+    .article-summary a:hover {
+      text-decoration: underline;
+    }
 
-/* ---- Footer ---- */
-.footer {
-  padding: var(--space-5) 0 var(--space-8);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  font-size: var(--font-size-sm);
-  color: var(--text-tertiary);
-}
+    /* ---- Footer ---- */
+    .footer {
+      padding: var(--space-5) 0 var(--space-8);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      font-size: var(--font-size-sm);
+      color: var(--text-tertiary);
+    }
 
-.footer-refresh {
-  background: none;
-  border: none;
-  font-family: var(--font);
-  font-size: var(--font-size-sm);
-  color: var(--text-secondary);
-  cursor: pointer;
-  padding: var(--space-1) var(--space-2);
-  margin: calc(-1 * var(--space-1)) calc(-1 * var(--space-2));
-  transition: color var(--ease-fast);
-}
+    .footer-refresh {
+      background: none;
+      border: none;
+      font-family: var(--font);
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: var(--space-1) var(--space-2);
+      margin: calc(-1 * var(--space-1)) calc(-1 * var(--space-2));
+      transition: color var(--ease-fast);
+    }
 
-.footer-refresh:hover {
-  color: var(--accent);
-}
+    .footer-refresh:hover {
+      color: var(--accent);
+    }
 
-.footer-theme {
-  background: none;
-  border: none;
-  font-family: var(--font);
-  font-size: var(--font-size-sm);
-  color: var(--text-tertiary);
-  cursor: pointer;
-  padding: var(--space-1) var(--space-2);
-  margin: calc(-1 * var(--space-1)) calc(-1 * var(--space-2));
-  transition: color var(--ease-fast);
-}
+    .footer-theme {
+      background: none;
+      border: none;
+      font-family: var(--font);
+      font-size: var(--font-size-sm);
+      color: var(--text-tertiary);
+      cursor: pointer;
+      padding: var(--space-1) var(--space-2);
+      margin: calc(-1 * var(--space-1)) calc(-1 * var(--space-2));
+      transition: color var(--ease-fast);
+    }
 
-.footer-theme:hover {
-  color: var(--accent);
-}
+    .footer-theme:hover {
+      color: var(--accent);
+    }
 
-/* ---- States ---- */
-.state {
-  padding: var(--space-8) 0;
-  text-align: center;
-  color: var(--text-tertiary);
-  font-size: var(--font-size-sm);
-}
+    /* ---- States ---- */
+    .state {
+      padding: var(--space-8) 0;
+      text-align: center;
+      color: var(--text-tertiary);
+      font-size: var(--font-size-sm);
+    }
 
-.state-loading {
-  color: var(--text-tertiary);
-}
+    .state-loading {
+      color: var(--text-tertiary);
+    }
 
-.state-error {
-  color: var(--text-secondary);
-}
+    .state-error {
+      color: var(--text-secondary);
+    }
 
-.state-error button {
-  background: none;
-  border: 1px solid var(--bg-pill);
-  font-family: var(--font);
-  font-size: var(--font-size-sm);
-  color: var(--text-secondary);
-  cursor: pointer;
-  padding: var(--space-1) var(--space-3);
-  margin-top: var(--space-3);
-  transition: background var(--ease-fast), color var(--ease-fast);
-}
+    .state-error button {
+      background: none;
+      border: 1px solid var(--bg-pill);
+      font-family: var(--font);
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: var(--space-1) var(--space-3);
+      margin-top: var(--space-3);
+      transition: background var(--ease-fast), color var(--ease-fast);
+    }
 
-.state-error button:hover {
-  background: var(--bg-pill);
-  color: var(--text-primary);
-}
+    .state-error button:hover {
+      background: var(--bg-pill);
+      color: var(--text-primary);
+    }
 
-/* ---- Skeleton loader ---- */
-.skeleton-item {
-  padding: var(--space-3) 0;
-  border-bottom: 1px solid var(--bg-surface);
-  display: flex;
-  gap: var(--space-3);
-}
+    /* ---- Skeleton loader ---- */
+    .skeleton-item {
+      padding: var(--space-3) 0;
+      border-bottom: 1px solid var(--bg-surface);
+      display: flex;
+      gap: var(--space-3);
+    }
 
-.skeleton-source {
-  min-width: 72px;
-  height: 14px;
-  background: var(--bg-pill);
-  border-radius: 2px;
-  flex-shrink: 0;
-}
+    .skeleton-source {
+      min-width: 72px;
+      height: 14px;
+      background: var(--bg-pill);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
 
-.skeleton-line {
-  flex: 1;
-}
+    .skeleton-line {
+      flex: 1;
+    }
 
-.skeleton-title {
-  height: 14px;
-  background: var(--bg-pill);
-  border-radius: 2px;
-  margin-bottom: var(--space-2);
-  width: 85%;
-}
+    .skeleton-title {
+      height: 14px;
+      background: var(--bg-pill);
+      border-radius: 2px;
+      margin-bottom: var(--space-2);
+      width: 85%;
+    }
 
-.skeleton-time {
-  height: 12px;
-  background: var(--bg-pill);
-  border-radius: 2px;
-  width: 30%;
-}
+    .skeleton-time {
+      height: 12px;
+      background: var(--bg-pill);
+      border-radius: 2px;
+      width: 30%;
+    }
 
-@keyframes shimmer {
-  0% { opacity: 1; }
-  50% { opacity: 0.4; }
-  100% { opacity: 1; }
-}
+    @keyframes shimmer {
+      0% {
+        opacity: 1;
+      }
 
-.skeleton-source,
-.skeleton-title,
-.skeleton-time {
-  animation: shimmer 1.4s ease-in-out infinite;
-}
+      50% {
+        opacity: 0.4;
+      }
 
-/* ---- Responsive ---- */
-@media (max-width: 540px) {
-  .container {
-    padding: 0 var(--space-3);
-  }
+      100% {
+        opacity: 1;
+      }
+    }
 
-  .masthead-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-1);
-  }
+    .skeleton-source,
+    .skeleton-title,
+    .skeleton-time {
+      animation: shimmer 1.4s ease-in-out infinite;
+    }
 
-  .article-source {
-    min-width: 60px;
-    font-size: 0.75rem;
-  }
+    /* ---- Responsive ---- */
+    @media (max-width: 540px) {
+      .container {
+        padding: 0 var(--space-3);
+      }
 
-  .article-summary {
-    padding-left: calc(60px + var(--space-3));
-  }
+      .masthead-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-1);
+      }
 
-  .article-title {
-    font-size: var(--font-size-sm);
-  }
-}
-</style>
+      .article-source {
+        min-width: 60px;
+        font-size: 0.75rem;
+      }
+
+      .article-summary {
+        padding-left: calc(60px + var(--space-3));
+      }
+
+      .article-title {
+        font-size: var(--font-size-sm);
+      }
+    }
+
+    /* ---- Search box ---- */
+    .search-wrap {
+      padding: var(--space-2) 0 var(--space-3);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: var(--space-2) var(--space-3);
+      font-size: var(--font-size-sm);
+      font-family: var(--font);
+      color: var(--text-primary);
+      background: var(--bg-surface);
+      border: 1px solid var(--bg-pill);
+      border-radius: 4px;
+      outline: none;
+      transition: border-color var(--ease-fast);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-tertiary);
+    }
+
+    /* ---- Pill count badge ---- */
+    .pill-count {
+      font-size: 0.7rem;
+      opacity: 0.7;
+      margin-left: 2px;
+    }
+  </style>
 </head>
+
 <body>
 
-<div class="header-strip"></div>
+  <div class="header-strip"></div>
 
-<main class="container">
-  <!-- Masthead -->
-  <header class="masthead">
-    <div class="masthead-row">
-      <h1 class="masthead-title">Nepali News</h1>
-      <span class="masthead-meta" id="lastUpdated"></span>
+  <main class="container">
+    <!-- Masthead -->
+    <header class="masthead">
+      <div class="masthead-row">
+        <h1 class="masthead-title">Nepali News</h1>
+        <span class="masthead-meta" id="lastUpdated"></span>
+      </div>
+    </header>
+
+    <!-- Search box -->
+    <div class="search-wrap">
+      <input type="text" id="searchBox" class="search-input" placeholder="Search articles..." autocomplete="off">
     </div>
-  </header>
 
-  <!-- Filter pills -->
-  <nav class="pills-wrap" id="pillsWrap">
-    <div class="pills" id="pills"></div>
-  </nav>
+    <!-- Filter pills -->
+    <nav class="pills-wrap" id="pillsWrap">
+      <div class="pills" id="pills"></div>
+    </nav>
 
-  <!-- Article list -->
-  <div id="articleList"></div>
+    <!-- Article list -->
+    <div id="articleList"></div>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <button class="footer-refresh" id="refreshBtn">Refresh now</button>
-    <button class="footer-theme" id="themeBtn">Dark</button>
-  </footer>
-</main>
+    <!-- Footer -->
+    <footer class="footer">
+      <button class="footer-refresh" id="refreshBtn">Refresh now</button>
+      <button class="footer-theme" id="themeBtn">Dark</button>
+    </footer>
+  </main>
 
-<script>
-/* ============================================================
-   Nepali News — Vanilla JS Controller
-   ============================================================ */
+  <script>
+    /* ============================================================
+       Nepali News — Vanilla JS Controller
+       ============================================================ */
 
-const DATA_URL = 'data/latest_news.json';
+    const DATA_URL = 'data/latest_news.json';
 
-const SOURCES = [
-  'All',
-  'Setopati',
-  'OnlineKhabar',
-  'Ratopati',
-  'Kantipur',
-  'Annapurna Post'
-];
+    // ---- State ----
+    let articles = [];
+    let filteredArticles = [];
+    let activeSource = 'All';
+    let expandedIndex = -1;
+    let searchQuery = '';
+    let availableSources = ['All'];
 
-// ---- State ----
-let articles = [];
-let filteredArticles = [];
-let activeSource = 'All';
-let expandedIndex = -1;
+    // ---- DOM refs ----
+    const $pills = document.getElementById('pills');
+    const $list = document.getElementById('articleList');
+    const $updated = document.getElementById('lastUpdated');
+    const $refreshBtn = document.getElementById('refreshBtn');
+    const $themeBtn = document.getElementById('themeBtn');
+    const $search = document.getElementById('searchBox');
 
-// ---- DOM refs ----
-const $pills = document.getElementById('pills');
-const $list = document.getElementById('articleList');
-const $updated = document.getElementById('lastUpdated');
-const $refreshBtn = document.getElementById('refreshBtn');
-const $themeBtn = document.getElementById('themeBtn');
+    // ---- Format helpers ----
+    function timeAgo(dateStr) {
+      if (!dateStr) return '';
+      // If the date is in Nepali script or can't be parsed, show it as-is
+      const ts = dateStr.replace(/^\s*[^0-9]+\s*,?\s*/, '').trim();
+      const d = new Date(ts);
+      if (isNaN(d.getTime())) return dateStr;
+      try {
+        const now = new Date();
+        const diff = Math.floor((now - d) / 1000);
+        if (diff < 60) return 'just now';
+        if (diff < 3600) return Math.floor(diff / 60) + 'm ago';
+        if (diff < 86400) return Math.floor(diff / 3600) + 'h ago';
+        return Math.floor(diff / 86400) + 'd ago';
+      } catch {
+        return dateStr;
+      }
+    }
 
-// ---- Format helpers ----
-function timeAgo(dateStr) {
-  if (!dateStr) return '';
-  // If the date is in Nepali script or can't be parsed, show it as-is
-  const ts = dateStr.replace(/^\s*[^0-9]+\s*,?\s*/, '').trim();
-  const d = new Date(ts);
-  if (isNaN(d.getTime())) return dateStr;
-  try {
-    const now = new Date();
-    const diff = Math.floor((now - d) / 1000);
-    if (diff < 60) return 'just now';
-    if (diff < 3600) return Math.floor(diff / 60) + 'm ago';
-    if (diff < 86400) return Math.floor(diff / 3600) + 'h ago';
-    return Math.floor(diff / 86400) + 'd ago';
-  } catch {
-    return dateStr;
-  }
-}
+    function formatScrapedAt(isoStr) {
+      if (!isoStr) return '';
+      try {
+        const d = new Date(isoStr);
+        const h = d.getHours().toString().padStart(2, '0');
+        const m = d.getMinutes().toString().padStart(2, '0');
+        return 'Updated ' + h + ':' + m;
+      } catch {
+        return '';
+      }
+    }
 
-function formatScrapedAt(isoStr) {
-  if (!isoStr) return '';
-  try {
-    const d = new Date(isoStr);
-    const h = d.getHours().toString().padStart(2, '0');
-    const m = d.getMinutes().toString().padStart(2, '0');
-    return 'Updated ' + h + ':' + m;
-  } catch {
-    return '';
-  }
-}
+    // ---- Pills ----
+    function getSourceCount(source) {
+      if (source === 'All') return articles.length;
+      return articles.filter(a => a.source === source).length;
+    }
 
-// ---- Pills ----
-function renderPills() {
-  $pills.innerHTML = SOURCES.map(s =>
-    '<button class="pill' + (s === activeSource ? ' active' : '') + '" data-source="' + s + '">' + s + '</button>'
-  ).join('');
-}
+    function renderPills() {
+      $pills.innerHTML = availableSources.map(s => {
+        const count = getSourceCount(s);
+        const countStr = count > 0 ? ' <span class="pill-count">' + count + '</span>' : '';
+        return '<button class="pill' + (s === activeSource ? ' active' : '') + '" data-source="' + esc(s) + '">' +
+          esc(s) + countStr + '</button>';
+      }).join('');
+    }
 
-function bindPills() {
-  $pills.addEventListener('click', e => {
-    const btn = e.target.closest('.pill');
-    if (!btn) return;
-    const source = btn.dataset.source;
-    if (source === activeSource) return;
-    activeSource = source;
-    renderPills();
-    filterArticles();
-    renderArticles();
-  });
-}
+    function buildSourceList() {
+      const sources = new Set();
+      articles.forEach(a => { if (a.source) sources.add(a.source); });
+      availableSources = ['All'].concat(Array.from(sources).sort());
+    }
 
-// ---- Filter ----
-function filterArticles() {
-  if (activeSource === 'All') {
-    filteredArticles = articles.slice();
-  } else {
-    filteredArticles = articles.filter(a => a.source === activeSource);
-  }
-}
+    function bindPills() {
+      $pills.addEventListener('click', e => {
+        const btn = e.target.closest('.pill');
+        if (!btn) return;
+        const source = btn.dataset.source;
+        if (source === activeSource) return;
+        activeSource = source;
+        renderPills();
+        filterArticles();
+        renderArticles();
+      });
+    }
 
-// ---- Render articles ----
-function renderArticles() {
-  if (filteredArticles.length === 0) {
-    $list.innerHTML = '<div class="state">No articles yet.</div>';
-    return;
-  }
+    // ---- Filter ----
+    function filterArticles() {
+      let filtered = articles;
+      if (activeSource !== 'All') {
+        filtered = filtered.filter(a => a.source === activeSource);
+      }
+      if (searchQuery) {
+        const q = searchQuery.toLowerCase();
+        filtered = filtered.filter(a =>
+          (a.title || '').toLowerCase().includes(q) ||
+          (a.summary || '').toLowerCase().includes(q)
+        );
+      }
+      filteredArticles = filtered.slice();
+    }
 
-  // Reset expanded index if it's out of bounds
-  if (expandedIndex >= filteredArticles.length) {
-    expandedIndex = -1;
-  }
+    // ---- Render articles ----
+    function renderArticles() {
+      if (filteredArticles.length === 0) {
+        $list.innerHTML = '<div class="state">No articles yet.</div>';
+        return;
+      }
 
-  const html = filteredArticles.map((a, i) => {
-    const isExpanded = i === expandedIndex;
-    const title = a.title || 'Untitled';
-    const source = a.source || '';
-    const time = a.published_at || '';
-    const summary = a.summary || '';
-    const url = a.url || '';
+      // Reset expanded index if it's out of bounds
+      if (expandedIndex >= filteredArticles.length) {
+        expandedIndex = -1;
+      }
 
-    return '<div class="article-item' + (isExpanded ? ' expanded' : '') + '" data-index="' + i + '">' +
-      '<div class="article-head">' +
-        '<span class="article-source">' + esc(source) + '</span>' +
-        '<div class="article-body">' +
+      const html = filteredArticles.map((a, i) => {
+        const isExpanded = i === expandedIndex;
+        const title = a.title || 'Untitled';
+        const source = a.source || '';
+        const time = a.published_at || '';
+        const summary = a.summary || '';
+        const url = a.url || '';
+
+        return '<div class="article-item' + (isExpanded ? ' expanded' : '') + '" data-index="' + i + '">' +
+          '<div class="article-head">' +
+          '<span class="article-source">' + esc(source) + '</span>' +
+          '<div class="article-body">' +
           '<div class="article-title">' + esc(title) + '</div>' +
           '<div class="article-time">' + esc(timeAgo(time)) + '</div>' +
-        '</div>' +
-      '</div>' +
-      '<div class="article-summary-wrap">' +
-        '<div class="article-summary">' +
+          '</div>' +
+          '</div>' +
+          '<div class="article-summary-wrap">' +
+          '<div class="article-summary">' +
           esc(summary) +
           (url ? ' <a href="' + esc(url) + '" target="_blank" rel="noopener">Read full story →</a>' : '') +
-        '</div>' +
-      '</div>' +
-    '</div>';
-  }).join('');
+          '</div>' +
+          '</div>' +
+          '</div>';
+      }).join('');
 
-  $list.innerHTML = html;
-}
-
-function esc(s) {
-  if (typeof s !== 'string') return '';
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
-function bindArticles() {
-  $list.addEventListener('click', e => {
-    const item = e.target.closest('.article-item');
-    if (!item) return;
-
-    // If user clicked a link inside summary, let it navigate naturally
-    if (e.target.closest('a')) return;
-
-    const idx = parseInt(item.dataset.index, 10);
-    if (isNaN(idx)) return;
-
-    if (expandedIndex === idx) {
-      // Collapse
-      expandedIndex = -1;
-    } else {
-      expandedIndex = idx;
+      $list.innerHTML = html;
     }
-    renderArticles();
-  });
-}
 
-// ---- Loading / Skeleton ----
-function showLoading() {
-  $list.innerHTML = Array(5).fill(
-    '<div class="skeleton-item">' +
-      '<div class="skeleton-source"></div>' +
-      '<div class="skeleton-line">' +
+    function esc(s) {
+      if (typeof s !== 'string') return '';
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function bindArticles() {
+      $list.addEventListener('click', e => {
+        const item = e.target.closest('.article-item');
+        if (!item) return;
+
+        // If user clicked a link inside summary, let it navigate naturally
+        if (e.target.closest('a')) return;
+
+        const idx = parseInt(item.dataset.index, 10);
+        if (isNaN(idx)) return;
+
+        if (expandedIndex === idx) {
+          // Collapse
+          expandedIndex = -1;
+        } else {
+          expandedIndex = idx;
+        }
+        renderArticles();
+      });
+    }
+
+    // ---- Loading / Skeleton ----
+    function showLoading() {
+      $list.innerHTML = Array(5).fill(
+        '<div class="skeleton-item">' +
+        '<div class="skeleton-source"></div>' +
+        '<div class="skeleton-line">' +
         '<div class="skeleton-title"></div>' +
         '<div class="skeleton-time"></div>' +
-      '</div>' +
-    '</div>'
-  ).join('');
-}
+        '</div>' +
+        '</div>'
+      ).join('');
+    }
 
-function showError(msg) {
-  $list.innerHTML =
-    '<div class="state state-error">' +
-      esc(msg || 'Could not load news.') +
-      '<br><button id="retryBtn">Try again</button>' +
-    '</div>';
-  const retry = document.getElementById('retryBtn');
-  if (retry) retry.addEventListener('click', fetchLatestNews);
-}
+    function showError(msg) {
+      $list.innerHTML =
+        '<div class="state state-error">' +
+        esc(msg || 'Could not load news.') +
+        '<br><button id="retryBtn">Try again</button>' +
+        '</div>';
+      const retry = document.getElementById('retryBtn');
+      if (retry) retry.addEventListener('click', fetchLatestNews);
+    }
 
-// ---- Data fetching ----
-async function fetchLatestNews() {
-  showLoading();
-  try {
-    const res = await fetch(DATA_URL + '?t=' + Date.now());
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const data = await res.json();
-    articles = data.articles || [];
-    filterArticles();
-    renderArticles();
-    updateMasthead(data.scraped_at);
-  } catch (err) {
-    console.error('Fetch failed:', err);
-    showError('Could not load news. The scraper may not have run yet.');
-  }
-}
+    // ---- Data fetching ----
+    async function fetchLatestNews() {
+      showLoading();
+      try {
+        const res = await fetch(DATA_URL + '?t=' + Date.now());
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        articles = data.articles || [];
+        buildSourceList();
+        filterArticles();
+        renderArticles();
+        renderPills();
+        updateMasthead(data.scraped_at);
+      } catch (err) {
+        console.error('Fetch failed:', err);
+        showError('Could not load news. The scraper may not have run yet.');
+      }
+    }
 
-function updateMasthead(scrapedAt) {
-  $updated.textContent = scrapedAt ? formatScrapedAt(scrapedAt) : '';
-}
+    function updateMasthead(scrapedAt) {
+      $updated.textContent = scrapedAt ? formatScrapedAt(scrapedAt) : '';
+    }
 
-// ---- Manual refresh ----
-$refreshBtn.addEventListener('click', () => {
-  fetchLatestNews();
-});
+    // ---- Manual refresh ----
+    $refreshBtn.addEventListener('click', () => {
+      fetchLatestNews();
+    });
 
-// ---- Dark mode ----
-function getPreferredTheme() {
-  const stored = localStorage.getItem('theme');
-  if (stored === 'dark' || stored === 'light') return stored;
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-}
+    // ---- Dark mode ----
+    function getPreferredTheme() {
+      const stored = localStorage.getItem('theme');
+      if (stored === 'dark' || stored === 'light') return stored;
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
 
-function applyTheme(theme) {
-  const isDark = theme === 'dark';
-  document.documentElement.classList.toggle('dark', isDark);
-  document.documentElement.classList.toggle('light', !isDark);
-  $themeBtn.textContent = isDark ? 'Light' : 'Dark';
-  localStorage.setItem('theme', theme);
-}
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      document.documentElement.classList.toggle('light', !isDark);
+      $themeBtn.textContent = isDark ? 'Light' : 'Dark';
+      localStorage.setItem('theme', theme);
+    }
 
-$themeBtn.addEventListener('click', () => {
-  const current = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
-  applyTheme(current === 'dark' ? 'light' : 'dark');
-});
+    $themeBtn.addEventListener('click', () => {
+      const current = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
 
-// Init theme
-applyTheme(getPreferredTheme());
+    // Init theme
+    applyTheme(getPreferredTheme());
 
-// Listen for OS theme changes
-window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
-  if (!localStorage.getItem('theme')) {
-    applyTheme(e.matches ? 'dark' : 'light');
-  }
-});
+    // Listen for OS theme changes
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+      if (!localStorage.getItem('theme')) {
+        applyTheme(e.matches ? 'dark' : 'light');
+      }
+    });
 
-// ---- Init ----
-renderPills();
-bindPills();
-bindArticles();
-fetchLatestNews();
-</script>
+    // ---- Search ----
+    if ($search) {
+      $search.addEventListener('input', () => {
+        searchQuery = $search.value.trim();
+        filterArticles();
+        renderArticles();
+      });
+    }
+
+    // ---- Init ----
+    renderPills();
+    bindPills();
+    bindArticles();
+    fetchLatestNews();
+  </script>
 </body>
+
 </html>
