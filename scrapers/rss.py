@@ -9,8 +9,10 @@ feedparser handles both RSS 2.0 and Atom formats, and provides:
 """
 
 import logging
+import time
 
 import feedparser
+import requests
 
 from .base import BaseScraper, nepali_now
 
@@ -20,8 +22,30 @@ logger = logging.getLogger(__name__)
 class RSSScraper(BaseScraper):
     """Scraper that fetches and parses RSS/Atom feeds."""
 
+    def _fetch_feed(self):
+        """Fetch the RSS feed using self.session with timeout and retry logic."""
+        last_exc = None
+        for attempt in range(1, self.max_retries + 1):
+            try:
+                logger.debug(f"Fetching feed (attempt {attempt}/{self.max_retries}): {self.url}")
+                resp = self.session.get(self.url, timeout=self.timeout)
+                resp.raise_for_status()
+                resp.encoding = resp.apparent_encoding or "utf-8"
+                return feedparser.parse(resp.text)
+            except (requests.ConnectionError, requests.Timeout) as e:
+                last_exc = e
+                logger.warning(f"  {self.source_name}: Attempt {attempt} failed — {e}")
+            except requests.HTTPError as e:
+                last_exc = e
+                if e.response is not None and e.response.status_code < 500:
+                    raise
+                logger.warning(f"  {self.source_name}: Attempt {attempt} failed — {e}")
+            if attempt < self.max_retries:
+                time.sleep(self.retry_delay * (2 ** (attempt - 1)))
+        raise last_exc
+
     def scrape(self) -> list[dict]:
-        feed = feedparser.parse(self.url)
+        feed = self._fetch_feed()
 
         if feed.bozo and not feed.entries:
             logger.warning(f"  {self.source_name}: Feed parse error — {feed.bozo_exception}")

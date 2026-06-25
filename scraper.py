@@ -126,7 +126,7 @@ def write_history(output_data: dict, history_dir: Path, retention_days: int) -> 
     history_dir.mkdir(parents=True, exist_ok=True)
 
     timestamp = datetime.now(timezone(timedelta(hours=5, minutes=45)))
-    filename = f"{timestamp.strftime('%Y-%m-%d_%H%M')}.json"
+    filename = f"{timestamp.strftime('%Y-%m-%d_%H%M%S')}.json"
     history_path = history_dir / filename
 
     with open(history_path, "w", encoding="utf-8") as f:
@@ -139,7 +139,7 @@ def write_history(output_data: dict, history_dir: Path, retention_days: int) -> 
         cutoff = datetime.now(timezone(timedelta(hours=5, minutes=45))) - timedelta(days=retention_days)
         for old_file in history_dir.glob("*.json"):
             try:
-                file_time = datetime.strptime(old_file.stem, "%Y-%m-%d_%H%M")
+                file_time = datetime.strptime(old_file.stem, "%Y-%m-%d_%H%M%S")
                 file_time = file_time.replace(tzinfo=timezone(timedelta(hours=5, minutes=45)))
                 if file_time < cutoff:
                     old_file.unlink()

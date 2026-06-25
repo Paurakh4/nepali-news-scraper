@@ -167,14 +167,21 @@ class SetopatiScraper(BaseScraper):
 
             except Exception as e:
                 logger.debug(f"Failed to enrich article {raw['url']}: {e}")
-                continue
+                enriched.append(self.normalize({
+                    "title": raw["title"],
+                    "summary": "",
+                    "url": raw["url"],
+                    "source": self.source_name,
+                    "published_at": None,
+                    "scraped_at": nepali_now(),
+                }))
 
         return enriched
 
     def _fetch_article_page(self, url: str) -> dict | None:
         """Fetch an individual article page and extract title, summary, and date."""
         try:
-            soup = self.fetch_html(endpoint=url.replace(self.url, ""))
+            soup = self.fetch_html(endpoint=url.removeprefix(self.url))
         except Exception:
             # Try absolute URL directly
             try:
@@ -207,7 +214,7 @@ class SetopatiScraper(BaseScraper):
                 if len(" ".join(summary_parts)) >= 500:
                     break
             if summary_parts:
-                result["summary"] = " ".join(summary_parts)
+                result["summary"] = " ".join(summary_parts)[:500]
             else:
                 # Fallback: use whole body text (truncated)
                 body_text = body.get_text(strip=True)

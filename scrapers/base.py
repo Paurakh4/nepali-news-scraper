@@ -277,7 +277,7 @@ class GenericScraper(BaseScraper):
     def _fetch_article_page(self, url: str) -> dict | None:
         """Fetch an individual article page and extract title, summary, and date."""
         try:
-            endpoint = url.replace(self.url, "")
+            endpoint = url.removeprefix(self.url)
             soup = self.fetch_html(endpoint=endpoint)
         except Exception:
             try:
@@ -334,7 +334,7 @@ class GenericScraper(BaseScraper):
             for fmt in ["%Y-%m-%d", "%Y/%m/%d", "%d %B %Y", "%B %d, %Y", "%d %b %Y"]:
                 try:
                     dt = datetime.strptime(date_str.strip(), fmt)
-                    return dt.isoformat() + "+05:45"
+                    return dt.replace(tzinfo=NEPAL_TZ).isoformat(timespec="seconds")
                 except ValueError:
                     continue
         except Exception:

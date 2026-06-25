@@ -24,6 +24,7 @@ HTML structure (homepage, discovered via live DOM inspection):
 """
 
 import logging
+import time
 
 from bs4 import Tag
 
@@ -40,27 +41,46 @@ class AnnapurnaScraper(BaseScraper):
 
     ARTICLE_SELECTOR = "div.grid__card, article.wc__hero, article.wc__card"
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._cloudscraper = None
+        try:
+            import cloudscraper
+            self._cloudscraper = cloudscraper.create_scraper(
+                browser={"browser": "chrome", "platform": "linux", "mobile": False},
+                delay=0,
+            )
+            self._cloudscraper.headers.update({"User-Agent": self.user_agent})
+        except ImportError:
+            logger.warning("cloudscraper not installed; falling back to base fetch_html")
+
     def fetch_html(self, endpoint: str = ""):
         """
         Bypass Cloudflare protection using cloudscraper.
         Falls back to base class fetch_html if cloudscraper is unavailable.
+        Retries on transient failures with exponential backoff.
         """
-        full_url = f"{self.url}/{endpoint.lstrip('/')}" if endpoint else self.url
-        logger.debug(f"Fetching (cloudscraper): {full_url}")
-        try:
-            import cloudscraper
-            scraper = cloudscraper.create_scraper(
-                browser={"browser": "chrome", "platform": "linux", "mobile": False},
-                delay=0,
-            )
-            resp = scraper.get(full_url, timeout=self.timeout)
-            resp.raise_for_status()
-            resp.encoding = resp.apparent_encoding or "utf-8"
-            from bs4 import BeautifulSoup
-            return BeautifulSoup(resp.text, "lxml")
-        except ImportError:
-            logger.warning("cloudscraper not installed; falling back to base fetch_html")
+        if self._cloudscraper is None:
             return super().fetch_html(endpoint)
+
+        full_url = f"{self.url}/{endpoint.lstrip('/')}" if endpoint else self.url
+        last_exc = None
+        for attempt in range(1, self.max_retries + 1):
+            try:
+                logger.debug(f"Fetching (cloudscraper, attempt {attempt}/{self.max_retries}): {full_url}")
+                resp = self._cloudscraper.get(full_url, timeout=self.timeout)
+                resp.raise_for_status()
+                resp.encoding = resp.apparent_encoding or "utf-8"
+                from bs4 import BeautifulSoup
+                return BeautifulSoup(resp.text, "lxml")
+            except Exception as e:
+                last_exc = e
+                logger.warning(f"  {self.source_name}: Attempt {attempt} failed — {e}")
+                if hasattr(e, 'response') and e.response is not None and e.response.status_code < 500:
+                    raise
+            if attempt < self.max_retries:
+                time.sleep(self.retry_delay * (2 ** (attempt - 1)))
+        raise last_exc
 
     def scrape(self) -> list[dict]:
         soup = self.fetch_html()
